@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI智能简历分析系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI智能简历分析系统</h1>
+            <p>上传简历PDF，智能解析并匹配岗位需求</p >
+        </header>
+
+        <div class="main-content">
+            <!-- 上传区域 -->
+            <div class="upload-section">
+                <h2>📁 上传简历</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="resumeFile" accept=".pdf" hidden>
+                    <div class="upload-placeholder">
+                        <span class="upload-icon">📄</span>
+                        <p>点击选择或拖拽PDF简历文件</p >
+                        <small>支持PDF格式，最大10MB</small>
+                    </div>
+                </div>
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <p>已选择文件: <span id="fileName"></span></p >
+                    <p>文件大小: <span id="fileSize"></span> MB</p >
+                </div>
+                <button id="analyzeBtn" class="btn primary" disabled>开始分析</button>
+            </div>
+
+            <!-- 岗位需求 -->
+            <div class="job-section">
+                <h2>💼 岗位需求</h2>
+                <textarea id="jobDescription" placeholder="请输入岗位描述和要求...例如：
+
+我们正在招聘全栈开发工程师，要求：
+- 熟练掌握 Python 和 JavaScript
+- 有 Django 或 Flask 框架经验
+- 熟悉 MySQL、Redis 等数据库
+- 了解 Docker、Kubernetes 等工具
+- 有云计算经验者优先"></textarea>
+            </div>
+
+            <!-- 分析结果 -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>📊 分析结果</h2>
+                
+                <!-- 匹配度评分 -->
+                <div class="match-score">
+                    <h3>匹配度评分</h3>
+                    <div class="score-circle">
+                        <span id="matchScore">0</span>%
+                    </div>
+                    <p id="matchAnalysis" class="analysis-text"></p >
+                </div>
+
+                <!-- 详细信息 -->
+                <div class="resume-details">
+                    <div class="info-card">
+                        <h4>👤 基本信息</h4>
+                        <div id="basicInfo" class="info-content">
+                            <p style="color: #718096;">等待分析...</p >
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>🛠️ 技能列表</h4>
+                        <div id="skillsList" class="skills-container">
+                            <p style="color: #718096;">等待分析...</p >
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>💼 工作经历</h4>
+                        <div id="workExperience" class="experience-container">
+                            <p style="color: #718096;">等待分析...</p >
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>✅ 匹配技能</h4>
+                        <div id="matchedSkills" class="skills-container">
+                            <p style="color: #718096;">等待分析...</p >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 加载提示 -->
+        <div id="loading" class="loading-overlay" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>AI正在分析简历，请稍候...</p >
+        </div>
+
+        <footer>
+            <p>Powered by AI Resume Analyzer | 基于 Flask + AI 构建</p >
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
